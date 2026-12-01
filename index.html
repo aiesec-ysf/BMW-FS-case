@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nevena’s financing journey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: calm, confident fintech product, clinical about risk
+   IDEA: a showroom tablet for the customer beside the risk engine's console
+   PICTURE: the working prototype itself, two panes, live score bars
+   COLOUR and TYPE: deep navy band, white panes, one BMW-ish blue, amber for warnings; Inter Tight + Inter
+   LAYOUT: title + stepper on navy, then customer pane | behind-the-scenes pane, stacked under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#F6F6F6,#111111);--pane:light-dark(#FFFFFF,#1C1C1C);--ink:light-dark(#262626,#F2F2F2);--soft:light-dark(#4D4D4D,#B3B3B3);--line:light-dark(#E6E6E6,#333333);--blue:light-dark(#1C69D4,#5B9BF0);--blueBg:light-dark(#EEF4FC,#16263B);--warn:light-dark(#262626,#F2F2F2);--warnBg:light-dark(#F0F0F0,#2A2A2A);--ok:light-dark(#1C69D4,#5B9BF0);--okBg:light-dark(#EEF4FC,#16263B);--navy:#1A1A1A}
+*{border-radius:0!important}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Arial,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.top{background:var(--navy);color:#EEF3F8;padding:28px max(5vw,16px) 22px}
+.top h1{font-size:clamp(26px,3.4vw,40px)}
+.top p{margin:6px 0 18px;color:#B8C7D6;max-width:70ch}
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.steps li{font-size:14px;padding:6px 12px;border:1px solid #444;color:#A6A6A6}
+.steps li.on{background:#1C69D4;border-color:#1C69D4;color:#fff}
+.steps li.done{color:#DCE6F0;border-color:#4C6886}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:24px max(5vw,16px) 40px;max-width:1320px;margin:0 auto}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.pane{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:24px}
+.label{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.pane h2{font-size:26px;margin-bottom:8px}
+.soft{color:var(--soft)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{font:600 16px Inter,Arial,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F0A868;outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:default}
+.field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+input[type=text],select{font:16px Inter,Arial,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:#1C69D4;min-height:30px}
+.big{font-family:'Inter Tight',Arial,sans-serif;font-size:clamp(30px,4vw,44px);font-weight:700;white-space:nowrap}
+.car{background:var(--bg);border-left:4px solid var(--blue);border-radius:14px;padding:16px;margin:12px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.chip.ok{background:var(--okBg);color:var(--ok)}.chip.warn{background:var(--warnBg);color:var(--warn)}.chip.blue{background:var(--blueBg);color:var(--blue)}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.box.warn{background:var(--warnBg);border-color:transparent}.box.ok{background:var(--okBg);border-color:transparent}.box.blue{background:var(--blueBg);border-color:transparent}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.check input{width:22px;height:22px;accent-color:#1C69D4;margin-top:2px;flex:none}
+.log li{margin:6px 0;opacity:.35;transition:opacity .3s}.log li.on{opacity:1}
+.sig{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 52px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .5s}
+.pts{text-align:right;font-weight:600;white-space:nowrap}
+.sig small{display:block;color:var(--soft);font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:600 14px Inter,Arial,sans-serif;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tl{list-style:none;padding:0;margin:12px 0}
+.tl li{padding:8px 0 8px 28px;position:relative}
+.tl li::before{content:"";position:absolute;left:6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tl li.done::before{background:var(--ok)}.tl li.now::before{background:var(--blue);box-shadow:0 0 0 4px var(--blueBg)}
+.demo{font-size:13px;color:var(--soft);margin-top:14px}
+.about{margin:0 0 18px;border:1px solid #444;border-radius:14px;padding:12px 16px;max-width:1100px}
+.about summary{cursor:pointer;font-weight:600;color:#DCE6F0;min-height:28px}
+.about h3{font-size:20px;color:#EEF3F8;margin:14px 0 6px}
+.about p{margin:0;color:#B8C7D6;font-size:15px}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.aboutgrid{grid-template-columns:minmax(0,1fr)}}
+.about .aboutnote{margin-top:12px;font-size:13px;color:#8FA3B8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Nevena’s financing journey</h1>
+<p>Clickable prototype of the young-company flow for BMW Financial Services. Left: what Nevena sees in the showroom. Right: what the risk engine does behind the scenes.</p>
+<details class="about"><summary>About this case: the problem and our solution</summary>
+<div class="aboutgrid">
+<div><h3>The problem</h3><p>BMW Financial Services asked us to reinvent the financing journey for a customer who wants to finance a BMW or MINI. We chose business customers. To score a company, the risk model needs balance-sheet ratios (equity ratio, return on assets, current ratio). Those come from the annual account. A company younger than its first annual account has none, so the model can’t score it. The file goes to manual review, the customer is asked for extra documents (financials, by-laws, a financial plan) through the salesman, and waits for days without knowing why.</p></div>
+<div><h3>Our solution</h3><p>Replace the missing ratios with live data that already exists. The customer gives only a VAT number. The company register (KBO/BCE) shows the company is young. With one digital consent (itsme identity, open banking on the business account, a founder credit check at the NBB) the engine reads real cash flows: revenue trend, margin, cash buffer and lease cover. It combines them with the founder’s capital, credit history and sector risk into an explainable score. Clear cases are decided automatically in the showroom; borderline ones get approval with a condition; risky ones always go to an analyst, who gets an AI summary. Existing AML and fraud rules stay in place.</p></div>
+</div>
+<p class="aboutnote">This is a simulation for a case competition: no real data sources are connected, and all figures and score weights are demo values.</p>
+</details>
+<ol class="steps" id="steps"></ol>
+</header>
+<main class="wrap">
+<section class="pane" id="cust" aria-live="polite"></section>
+<section class="pane" id="back"></section>
+</main>
+<script>
+{
+const S={step:0,down:10,term:48,scen:'healthy',itsme:false,cons:{bank:false,nbb:false},signed:false};
+const MODELS=[['BMW 1 Series',38000],['BMW 3 Series Touring',52000],['BMW i4',58000],['BMW X1',46000],['BMW iX1',50000],['BMW X3',62000],['BMW X5',90000],['MINI Cooper',30000],['MINI Countryman',40000]];
+let PRICE=62000;const RATE=0.059;S.model='BMW X3';
+const SC={
+ healthy:{name:'Healthy young firm',R:14500,g:6,m:38,B:32000,F:6200,C:18600,credit:'clean',plan:12},
+ thin:{name:'Thin cash buffer',R:9800,g:2,m:24,B:12500,F:5600,C:5000,credit:'clean',plan:35},
+ flag:{name:'Red flag on founder',R:14500,g:6,m:38,B:32000,F:6200,C:18600,credit:'default',plan:12}
+};
+const STEPS=['Configure','Company check','Consent','Analysis','Decision','Sign'];
+const eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
+const pay=d=>{const L=PRICE*(1-d/100),r=RATE/12,n=S.term;return L*r/(1-(1+r)**-n)};
+
+function score(d){
+ const s=SC[S.scen],P=pay(d),buf=s.B/(s.F+P),cov=s.R*s.m/100/P;
+ const L=[
+  ['Revenue trend','+'+s.g+'% per month (open banking)',20,s.g>=5?20:s.g>=0?12:4],
+  ['Margin',s.m+'% of revenue left after costs',10,s.m>=30?10:s.m>=15?6:2],
+  ['Cash buffer',buf.toFixed(1)+' months of costs + lease',20,buf>=4?20:buf>=2?12:buf>=1?6:0],
+  ['Lease cover',cov.toFixed(1)+'× monthly payment from cash flow',15,cov>=3?15:cov>=1.8?9:3],
+  ['Founder’s own capital',eur(s.C)+' paid into the company',10,s.C>=20000?10:s.C>=5000?6:2],
+  ['Founder credit history',s.credit==='clean'?'No arrears at NBB':'Default registered at NBB',10,s.credit==='clean'?10:0],
+  ['Sector risk (NACE 70.200)','Consultancy, low sector default rate',5,5],
+  ['Financial plan realism','Plan differs '+s.plan+'% from real revenue',5,s.plan<=20?5:1],
+  ['Down payment',d+'% of vehicle price',5,d>=20?5:d>=10?3:0]
+ ];
+ const tot=L.reduce((a,x)=>a+x[3],0);
+ const policy=s.credit==='clean';
+ let dec=!policy?'review':tot>=70?'approve':tot>=55?'cond':'review';
+ return {L,tot,policy,dec,P,buf,cov};
+}
+function suggestion(){
+ for(let d=S.down+5;d<=40;d+=5){if(score(d).tot>=70)return 'Raise down payment to '+d+'%';}
+ return 'Personal guarantee by the founder';
+}
+const $=id=>document.getElementById(id);
+function go(n){S.step=n;render();window.scrollTo({top:0,behavior:'smooth'})}
+
+function steps(){$('steps').innerHTML=STEPS.map((t,i)=>`<li class="${i===S.step?'on':i<S.step?'done':''}">${i+1}. ${t}</li>`).join('')}
+
+function cust(){
+ const r=score(S.down);
+ switch(S.step){
+ case 0:return `<div class="label">Showroom tablet</div><h2>Your ${S.model}, financed through your company</h2>
+  <div class="field"><label for="mdl">Model</label><select id="mdl">${MODELS.map(m=>`<option ${m[0]===S.model?'selected':''} value="${m[0]}">${m[0]} · from ${eur(m[1])}</option>`).join('')}</select></div>
+  <div class="car"><div class="soft">${S.model} · demo price, not an official list price</div><div class="big">${eur(PRICE)}</div></div>
+  <div class="field"><label for="dp">Down payment: <b>${S.down}%</b> (${eur(PRICE*S.down/100)})</label><input type="range" id="dp" min="0" max="40" step="5" value="${S.down}"></div>
+  <div class="field"><label for="tm">Contract term</label><select id="tm">${[36,48,60].map(t=>`<option ${t===S.term?'selected':''} value="${t}">${t} months</option>`).join('')}</select></div>
+  <div class="box blue">Estimated monthly payment <div class="big">${eur(r.P)}</div><span class="soft">Indicative, simplified calculation</span></div>
+  <button class="btn" data-go="1">Finance through my company</button>`;
+ case 1:return `<div class="label">Step 2 · Your company</div><h2>Just your VAT number</h2>
+  <p class="soft">No documents. We look up the rest ourselves.</p>
+  <div class="field"><label for="vat">VAT number</label><input type="text" id="vat" value="BE 1099.000.001 (demo)"></div>
+  <div class="box ok"><b>Nevena Consulting BV</b> found<br><span class="soft">Founded 8 months ago · management consultancy</span></div>
+  <p>Your company is young, so we’ll use your business account instead of an annual account.</p>
+  <div class="row"><button class="btn ghost" data-go="0">Back</button><button class="btn" data-go="2">Continue</button></div>`;
+ case 2:return `<div class="label">Step 3 · One consent</div><h2>Confirm who you are and what you share</h2>
+  <button class="btn ${S.itsme?'ghost':''}" id="itsme">${S.itsme?'✓ Identified with itsme':'Identify with itsme'}</button>
+  <div class="check"><input type="checkbox" id="c1" ${S.cons.bank?'checked':''} ${S.itsme?'':'disabled'}><label for="c1">Share 12 months of my <b>business account</b> (read-only, open banking)</label></div>
+  <div class="check"><input type="checkbox" id="c2" ${S.cons.nbb?'checked':''} ${S.itsme?'':'disabled'}><label for="c2">Allow a check of my <b>personal credit record</b> at the NBB as founder</label></div>
+  <p class="soft">Used only for this application. Access ends automatically after 90 days.</p>
+  <div class="row"><button class="btn ghost" data-go="1">Back</button><button class="btn" id="give" ${S.itsme&&S.cons.bank&&S.cons.nbb?'':'disabled'}>Give consent</button></div>`;
+ case 3:return `<div class="label">Step 4 · Checking</div><h2>One moment, Nevena</h2><p class="soft">We’re reading your data, not asking you for paper.</p>
+  <ul class="log" id="log">${['Identity confirmed','Company found in KBO/BCE','Business account connected','Founder record checked at NBB','AML and fraud screening','Score calculated'].map(t=>`<li>✓ ${t}</li>`).join('')}</ul>`;
+ case 4:{const m={approve:['ok','Approved','Your financing is approved. You can sign today.'],cond:['blue','Approved with one condition',suggestion()+' and you can sign today.'],review:['warn','A specialist takes a look','An analyst reviews your file within one working day. No extra documents needed for now.']}[r.dec];
+  return `<div class="label">Step 5 · Your decision</div><h2>${m[1]}</h2><div class="box ${m[0]}">${m[2]}</div>
+  <p><b>Why:</b></p><ul>${reasons(r).map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="field"><label for="dp2">Try another down payment: <b>${S.down}%</b> · ${eur(r.P)}/month</label><input type="range" id="dp2" min="0" max="40" step="5" value="${S.down}"></div>
+  <div class="row"><button class="btn ghost" data-go="0">Start over</button><button class="btn" data-go="5" ${r.dec==='approve'?'':'disabled'}>Go to signing</button></div>
+  ${r.dec!=='approve'?'<p class="soft">Signing unlocks when the decision is an approval. Change the down payment or the scenario to see how the decision changes.</p>':''}`;}
+ case 5:return `<div class="label">Step 6 · Sign and drive</div><h2>${S.signed?'Signed. Enjoy your ${S.model}!':'Your contract is ready'}</h2>
+  <ol class="tl"><li class="done">Application submitted</li><li class="done">Decision: approved</li><li class="${S.signed?'done':'now'}">E-signature with itsme</li><li class="${S.signed?'now':''}">Vehicle ordered by the dealer</li><li>Delivery and contract activation</li></ol>
+  ${S.signed?'<div class="box ok">You and your salesman see every next step here in real time.</div>':'<button class="btn" id="sign">Sign with itsme</button>'}
+  <div class="row" style="margin-top:14px"><button class="btn ghost" data-go="0">Restart demo</button></div>`;
+ }
+}
+function reasons(r){
+ const out=[],s=SC[S.scen];
+ if(!r.policy)out.push('A payment default is registered on the founder’s name, so a person always reviews this file (policy rule).');
+ out.push(s.g>=5?'Your revenue grows every month.':'Your revenue is stable but not yet growing strongly.');
+ out.push(r.buf>=4?'You hold a solid cash buffer.':'Your cash buffer is thin compared with your monthly costs.');
+ out.push(r.cov>=3?'Your cash flow covers the lease payment comfortably.':'Your cash flow covers the lease payment only narrowly.');
+ return out;
+}
+function back(){
+ const r=score(S.down),s=SC[S.scen];
+ const scen=`<div class="label">Demo scenario</div><div class="seg">${Object.entries(SC).map(([k,v])=>`<button data-sc="${k}" class="${k===S.scen?'on':''}">${v.name}</button>`).join('')}</div>`;
+ switch(S.step){
+ case 0:return `<div class="label">Behind the scenes</div><h2>Quote created</h2><p class="soft">Nothing is checked yet. The customer only chooses the car, down payment and term.</p>
+  <dl class="kv"><dt>Vehicle</dt><dd>${S.model} · ${eur(PRICE)}</dd><dt>Financed amount</dt><dd>${eur(PRICE*(1-S.down/100))}</dd><dt>Term</dt><dd>${S.term} months</dd><dt>Rate (demo)</dt><dd>${(RATE*100).toFixed(1)}%</dd></dl>${scen}
+  <p class="demo">Pick a scenario now or later to see how the engine reacts. All figures are demo data.</p>`;
+ case 1:return `<div class="label">Behind the scenes</div><h2>Automatic KBO/BCE lookup</h2>
+  <dl class="kv"><dt>Legal form</dt><dd>BV / SRL</dd><dt>Founded</dt><dd>8 months ago</dd><dt>NACE</dt><dd>70.200 Management consultancy</dd><dt>Director</dt><dd>Nevena (founder)</dd><dt>Annual account at NBB</dt><dd><span class="chip warn">None yet</span></dd></dl>
+  <div class="box blue"><b>Routing:</b> company younger than its first annual account → <b>young-company path</b>. Equity ratio, ROA and current ratio are empty, so they are replaced by live signals.</div>`;
+ case 2:return `<div class="label">Behind the scenes</div><h2>Consent ledger</h2>
+  <dl class="kv"><dt>Identity</dt><dd>${S.itsme?'<span class="chip ok">Verified via itsme</span>':'<span class="chip warn">Waiting</span>'}</dd><dt>Business account</dt><dd>${S.cons.bank?'<span class="chip ok">Granted, read-only</span>':'<span class="chip warn">Not granted</span>'}</dd><dt>NBB founder check</dt><dd>${S.cons.nbb?'<span class="chip ok">Granted</span>':'<span class="chip warn">Not granted</span>'}</dd><dt>Purpose</dt><dd>This credit application only</dd><dt>Expiry</dt><dd>90 days</dd></dl>
+  <p class="soft">GDPR: only the data the score needs is fetched; every access is logged.</p>`;
+ case 3:return `<div class="label">Behind the scenes</div><h2>Building the young-company profile</h2>
+  <dl class="kv"><dt>Avg monthly revenue</dt><dd>${eur(s.R)}</dd><dt>Revenue trend</dt><dd>+${s.g}% / month</dd><dt>Margin</dt><dd>${s.m}%</dd><dt>Avg balance</dt><dd>${eur(s.B)}</dd><dt>Fixed costs / month</dt><dd>${eur(s.F)}</dd><dt>Founder credit</dt><dd>${s.credit==='clean'?'Clean':'Default registered'}</dd></dl>${scen}`;
+ case 4:{const lbl={approve:['ok','Auto-approve'],cond:['blue','Approve with condition'],review:['warn','Analyst review']}[r.dec];
+  return `<div class="label">Behind the scenes · explainable score</div>${scen}
+  <div style="margin-top:14px">${r.L.map(x=>`<div class="sig"><div>${x[0]}<small>${x[1]}</small></div><div class="bar"><i style="width:${x[3]/x[2]*100}%"></i></div><div class="pts">${x[3]} / ${x[2]}</div></div>`).join('')}</div>
+  <div class="total"><span>Score <b class="big">${r.tot}</b> / 100</span><span class="chip ${lbl[0]}">${lbl[1]}</span></div>
+  <p class="soft">Thresholds (demo): 70+ auto-approve · 55–69 approve with condition · under 55 or a failed policy rule goes to an analyst.</p>
+  <div class="box"><b>Policy rules</b><br>AML screening <span class="chip ok">Pass</span> · Document authenticity <span class="chip ok">Pass</span> · Founder credit <span class="chip ${r.policy?'ok':'warn'}">${r.policy?'Pass':'Manual review'}</span></div>
+  ${r.dec==='review'?`<div class="box warn"><b>AI summary for the analyst</b><br>${SC[S.scen].name}. Score ${r.tot}/100. ${r.policy?'Weakest signals: '+r.L.slice().sort((a,b)=>a[3]/a[2]-b[3]/b[2]).slice(0,2).map(x=>x[0].toLowerCase()).join(' and ')+'.':'Founder has a registered default; business signals are otherwise strong.'} Suggested option: ${suggestion().toLowerCase()}. The analyst decides.</div>`:''}`;}
+ case 5:return `<div class="label">Behind the scenes</div><h2>From decision to delivery</h2>
+  <dl class="kv"><dt>Decision stored with</dt><dd>Score, reason codes, data snapshot</dd><dt>Contract</dt><dd>${S.signed?'<span class="chip ok">Signed</span>':'<span class="chip blue">Released for signature</span>'}</dd><dt>Dealer</dt><dd>${S.signed?'Notified to order vehicle':'Sees live status'}</dd><dt>Monitoring</dt><dd>Actual repayments feed back into model back-testing</dd></dl>`;
+ }
+}
+function render(){
+ steps();$('cust').innerHTML=cust();$('back').innerHTML=back();
+ if(S.step===3){const li=[...document.querySelectorAll('#log li')];li.forEach((l,i)=>setTimeout(()=>l.classList.add('on'),400*(i+1)));setTimeout(()=>{if(S.step===3)go(4)},400*li.length+700)}
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g&&!g.disabled){const n=+g.dataset.go;if(n===0){S.itsme=false;S.cons={bank:false,nbb:false};S.signed=false}go(n);return}
+ const sc=e.target.closest('[data-sc]');if(sc){S.scen=sc.dataset.sc;render();return}
+ if(e.target.id==='itsme'){S.itsme=true;render()}
+ if(e.target.id==='give'){go(3)}
+ if(e.target.id==='sign'){S.signed=true;render()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='tm'){S.term=+e.target.value;render()}
+ if(e.target.id==='mdl'){const m=MODELS.find(x=>x[0]===e.target.value);if(m){S.model=m[0];PRICE=m[1]}render()}
+ if(e.target.id==='c1'){S.cons.bank=e.target.checked;render()}
+ if(e.target.id==='c2'){S.cons.nbb=e.target.checked;render()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='dp'||e.target.id==='dp2'){S.down=+e.target.value;const id=e.target.id;render();const el=$(id);if(el)el.focus()}
+});
+render();
+}
+</script>
+</body>
+</html>
